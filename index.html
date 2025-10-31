@@ -1,0 +1,1258 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple CRM</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --success: #4cc9f0;
+            --danger: #f72585;
+            --warning: #f8961e;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Comfortaa', sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fb;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        main {
+            padding: 2rem 0;
+        }
+
+        .section-title {
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+            border-bottom: 2px solid var(--light-gray);
+            padding-bottom: 0.5rem;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary);
+        }
+
+        .btn-success {
+            background-color: var(--success);
+            color: white;
+        }
+
+        .btn-danger {
+            background-color: var(--danger);
+            color: white;
+        }
+
+        .btn-warning {
+            background-color: var(--warning);
+            color: white;
+        }
+
+        .card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--light-gray);
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        th,
+        td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        th {
+            background-color: var(--light);
+            font-weight: 700;
+        }
+
+        tr:hover {
+            background-color: var(--light);
+        }
+
+        .actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .action-btn {
+            padding: 0.25rem 0.5rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+
+        .tab-container {
+            margin-bottom: 1.5rem;
+        }
+
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .tab {
+            padding: 0.75rem 1.5rem;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab.active {
+            border-bottom: 3px solid var(--primary);
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 1.5rem 0;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .pipeline {
+            display: flex;
+            overflow-x: auto;
+            gap: 1rem;
+            padding: 1rem 0;
+        }
+
+        .pipeline-column {
+            min-width: 280px;
+            background: var(--light);
+            border-radius: 8px;
+            padding: 1rem;
+        }
+
+        .pipeline-column h3 {
+            margin-bottom: 1rem;
+            text-align: center;
+            color: var(--dark);
+        }
+
+        .opportunity-card {
+            background: white;
+            border-radius: 6px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .opportunity-title {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .opportunity-value {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .filter-bar {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .activity-item {
+            padding: 1rem;
+            border-left: 4px solid var(--primary);
+            background: white;
+            margin-bottom: 1rem;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .activity-type {
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .activity-date {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 600px;
+            padding: 2rem;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+        }
+
+        .tag {
+            display: inline-block;
+            background: var(--light);
+            padding: 0.25rem 0.5rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav ul li {
+                margin: 0.25rem;
+            }
+
+            .pipeline {
+                flex-direction: column;
+            }
+
+            .pipeline-column {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">SimpleCRM</div>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="nav-link active" data-target="contacts">Contactos</a></li>
+                        <li><a href="#" class="nav-link" data-target="opportunities">Oportunidades</a></li>
+                        <li><a href="#" class="nav-link" data-target="activities">Actividades</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Sección de Contactos -->
+        <section id="contacts" class="content-section active">
+            <div class="section-title">
+                <h2>Gestión de Contactos</h2>
+            </div>
+
+            <div class="card">
+                <div class="filter-bar">
+                    <input type="text" id="contact-search" placeholder="Buscar contactos...">
+                    <select id="contact-filter-company">
+                        <option value="">Todas las empresas</option>
+                    </select>
+                    <select id="contact-filter-tag">
+                        <option value="">Todas las etiquetas</option>
+                    </select>
+                    <button class="btn btn-primary" id="add-contact-btn">Agregar Contacto</button>
+                </div>
+
+                <table id="contacts-table">
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Correo</th>
+                            <th>Teléfono</th>
+                            <th>Empresa</th>
+                            <th>Etiquetas</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="contacts-list">
+                        <!-- Los contactos se cargarán aquí dinámicamente -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Sección de Oportunidades -->
+        <section id="opportunities" class="content-section">
+            <div class="section-title">
+                <h2>Pipeline de Oportunidades</h2>
+            </div>
+
+            <div class="card">
+                <div class="filter-bar">
+                    <button class="btn btn-primary" id="add-opportunity-btn">Agregar Oportunidad</button>
+                </div>
+
+                <div class="pipeline" id="opportunity-pipeline">
+                    <div class="pipeline-column" data-status="nuevo">
+                        <h3>Nuevo</h3>
+                        <div class="opportunities-list">
+                            <!-- Oportunidades con estado "nuevo" -->
+                        </div>
+                    </div>
+                    <div class="pipeline-column" data-status="en progreso">
+                        <h3>En Progreso</h3>
+                        <div class="opportunities-list">
+                            <!-- Oportunidades con estado "en progreso" -->
+                        </div>
+                    </div>
+                    <div class="pipeline-column" data-status="ganado">
+                        <h3>Ganado</h3>
+                        <div class="opportunities-list">
+                            <!-- Oportunidades con estado "ganado" -->
+                        </div>
+                    </div>
+                    <div class="pipeline-column" data-status="perdido">
+                        <h3>Perdido</h3>
+                        <div class="opportunities-list">
+                            <!-- Oportunidades con estado "perdido" -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de Actividades -->
+        <section id="activities" class="content-section">
+            <div class="section-title">
+                <h2>Registro de Actividades</h2>
+            </div>
+
+            <div class="card">
+                <div class="filter-bar">
+                    <select id="activity-type-filter">
+                        <option value="">Todos los tipos</option>
+                        <option value="llamada">Llamada</option>
+                        <option value="correo">Correo</option>
+                        <option value="reunion">Reunión</option>
+                        <option value="tarea">Tarea</option>
+                    </select>
+                    <input type="date" id="activity-date-filter">
+                    <button class="btn btn-primary" id="add-activity-btn">Agregar Actividad</button>
+                </div>
+
+                <div id="activities-list">
+                    <!-- Las actividades se cargarán aquí dinámicamente -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal para agregar/editar contacto -->
+    <div class="modal" id="contact-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="contact-modal-title">Agregar Contacto</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="contact-form">
+                <input type="hidden" id="contact-id">
+                <div class="form-group">
+                    <label for="contact-name">Nombre</label>
+                    <input type="text" id="contact-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="contact-email">Correo</label>
+                    <input type="email" id="contact-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="contact-phone">Teléfono</label>
+                    <input type="text" id="contact-phone">
+                </div>
+                <div class="form-group">
+                    <label for="contact-company">Empresa</label>
+                    <input type="text" id="contact-company">
+                </div>
+                <div class="form-group">
+                    <label for="contact-notes">Notas</label>
+                    <textarea id="contact-notes" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="contact-tags">Etiquetas (separadas por comas)</label>
+                    <input type="text" id="contact-tags" placeholder="Ej: cliente, importante, seguimiento">
+                </div>
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary">Guardar Contacto</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para agregar/editar oportunidad -->
+    <div class="modal" id="opportunity-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="opportunity-modal-title">Agregar Oportunidad</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="opportunity-form">
+                <input type="hidden" id="opportunity-id">
+                <div class="form-group">
+                    <label for="opportunity-title">Título</label>
+                    <input type="text" id="opportunity-title" required>
+                </div>
+                <div class="form-group">
+                    <label for="opportunity-value">Valor</label>
+                    <input type="number" id="opportunity-value" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label for="opportunity-status">Estado</label>
+                    <select id="opportunity-status" required>
+                        <option value="nuevo">Nuevo</option>
+                        <option value="en progreso">En Progreso</option>
+                        <option value="ganado">Ganado</option>
+                        <option value="perdido">Perdido</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="opportunity-contact">Contacto Asociado</label>
+                    <select id="opportunity-contact">
+                        <option value="">Seleccionar contacto</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="opportunity-close-date">Fecha Estimada de Cierre</label>
+                    <input type="date" id="opportunity-close-date" required>
+                </div>
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary">Guardar Oportunidad</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <center>
+        Simple CRM © 2025 - Simple CRM con IA
+        Simple CRM © 2025 - Creado por Profesor Bill Papas
+    </center>
+
+    <!-- Modal para agregar/editar actividad -->
+    <div class="modal" id="activity-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="activity-modal-title">Agregar Actividad</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="activity-form">
+                <input type="hidden" id="activity-id">
+                <div class="form-group">
+                    <label for="activity-type">Tipo de Actividad</label>
+                    <select id="activity-type" required>
+                        <option value="llamada">Llamada</option>
+                        <option value="correo">Correo</option>
+                        <option value="reunion">Reunión</option>
+                        <option value="tarea">Tarea</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="activity-title">Título/Asunto</label>
+                    <input type="text" id="activity-title" required>
+                </div>
+                <div class="form-group">
+                    <label for="activity-description">Descripción</label>
+                    <textarea id="activity-description" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="activity-contact">Contacto Asociado</label>
+                    <select id="activity-contact">
+                        <option value="">Seleccionar contacto</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="activity-opportunity">Oportunidad Asociada</label>
+                    <select id="activity-opportunity">
+                        <option value="">Seleccionar oportunidad</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="activity-date">Fecha</label>
+                    <input type="datetime-local" id="activity-date" required>
+                </div>
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary">Guardar Actividad</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Datos de ejemplo para la aplicación
+        let contacts = JSON.parse(localStorage.getItem('crm-contacts')) || [
+            {
+                id: 1,
+                name: "Juan Pérez",
+                email: "juan@empresa.com",
+                phone: "+34 600 123 456",
+                company: "Empresa A",
+                notes: "Cliente importante",
+                tags: ["cliente", "importante"]
+            },
+            {
+                id: 2,
+                name: "María García",
+                email: "maria@empresab.com",
+                phone: "+34 600 654 321",
+                company: "Empresa B",
+                notes: "Interesada en nuevo producto",
+                tags: ["prospecto", "seguimiento"]
+            }
+        ];
+
+        let opportunities = JSON.parse(localStorage.getItem('crm-opportunities')) || [
+            {
+                id: 1,
+                title: "Proyecto de desarrollo web",
+                value: 5000,
+                status: "en progreso",
+                contactId: 1,
+                closeDate: "2023-12-15"
+            },
+            {
+                id: 2,
+                title: "Implementación de CRM",
+                value: 8000,
+                status: "nuevo",
+                contactId: 2,
+                closeDate: "2023-11-30"
+            }
+        ];
+
+        let activities = JSON.parse(localStorage.getItem('crm-activities')) || [
+            {
+                id: 1,
+                type: "llamada",
+                title: "Llamada de seguimiento",
+                description: "Hablamos sobre los requisitos del proyecto",
+                contactId: 1,
+                opportunityId: 1,
+                date: "2023-10-15T10:30"
+            },
+            {
+                id: 2,
+                type: "reunion",
+                title: "Presentación de producto",
+                description: "Reunión para presentar nuestras soluciones",
+                contactId: 2,
+                opportunityId: 2,
+                date: "2023-10-20T15:00"
+            }
+        ];
+
+        // Guardar datos en localStorage
+        function saveData() {
+            localStorage.setItem('crm-contacts', JSON.stringify(contacts));
+            localStorage.setItem('crm-opportunities', JSON.stringify(opportunities));
+            localStorage.setItem('crm-activities', JSON.stringify(activities));
+        }
+
+        // Navegación entre secciones
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                // Remover clase active de todos los enlaces
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+
+                // Agregar clase active al enlace clickeado
+                this.classList.add('active');
+
+                // Ocultar todas las secciones
+                document.querySelectorAll('.content-section').forEach(section => {
+                    section.classList.remove('active');
+                });
+
+                // Mostrar la sección correspondiente
+                const target = this.getAttribute('data-target');
+                document.getElementById(target).classList.add('active');
+            });
+        });
+
+        // Funcionalidad de modales
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'flex';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        // Cerrar modales al hacer clic en la X
+        document.querySelectorAll('.close-modal').forEach(button => {
+            button.addEventListener('click', function () {
+                const modal = this.closest('.modal');
+                closeModal(modal.id);
+            });
+        });
+
+        // Cerrar modales al hacer clic fuera del contenido
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', function (e) {
+                if (e.target === this) {
+                    closeModal(this.id);
+                }
+            });
+        });
+
+        // Renderizar contactos
+        function renderContacts() {
+            const contactsList = document.getElementById('contacts-list');
+            contactsList.innerHTML = '';
+
+            // Obtener filtros
+            const searchTerm = document.getElementById('contact-search').value.toLowerCase();
+            const companyFilter = document.getElementById('contact-filter-company').value;
+            const tagFilter = document.getElementById('contact-filter-tag').value;
+
+            // Filtrar contactos
+            const filteredContacts = contacts.filter(contact => {
+                const matchesSearch = contact.name.toLowerCase().includes(searchTerm) ||
+                    contact.email.toLowerCase().includes(searchTerm) ||
+                    contact.company.toLowerCase().includes(searchTerm);
+                const matchesCompany = !companyFilter || contact.company === companyFilter;
+                const matchesTag = !tagFilter || contact.tags.includes(tagFilter);
+
+                return matchesSearch && matchesCompany && matchesTag;
+            });
+
+            // Renderizar contactos filtrados
+            filteredContacts.forEach(contact => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${contact.name}</td>
+                    <td>${contact.email}</td>
+                    <td>${contact.phone}</td>
+                    <td>${contact.company}</td>
+                    <td>${contact.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}</td>
+                    <td class="actions">
+                        <button class="action-btn btn-primary edit-contact" data-id="${contact.id}">Editar</button>
+                        <button class="action-btn btn-danger delete-contact" data-id="${contact.id}">Eliminar</button>
+                    </td>
+                `;
+                contactsList.appendChild(row);
+            });
+
+            // Actualizar opciones de filtro de empresas
+            updateCompanyFilter();
+
+            // Actualizar opciones de filtro de etiquetas
+            updateTagFilter();
+
+            // Actualizar opciones de contactos en otros formularios
+            updateContactOptions();
+        }
+
+        // Actualizar filtro de empresas
+        function updateCompanyFilter() {
+            const companyFilter = document.getElementById('contact-filter-company');
+            const companies = [...new Set(contacts.map(contact => contact.company))].filter(Boolean);
+
+            // Limpiar opciones actuales (excepto la primera)
+            while (companyFilter.children.length > 1) {
+                companyFilter.removeChild(companyFilter.lastChild);
+            }
+
+            // Agregar empresas
+            companies.forEach(company => {
+                const option = document.createElement('option');
+                option.value = company;
+                option.textContent = company;
+                companyFilter.appendChild(option);
+            });
+        }
+
+        // Actualizar filtro de etiquetas
+        function updateTagFilter() {
+            const tagFilter = document.getElementById('contact-filter-tag');
+            const allTags = contacts.flatMap(contact => contact.tags);
+            const uniqueTags = [...new Set(allTags)].filter(Boolean);
+
+            // Limpiar opciones actuales (excepto la primera)
+            while (tagFilter.children.length > 1) {
+                tagFilter.removeChild(tagFilter.lastChild);
+            }
+
+            // Agregar etiquetas
+            uniqueTags.forEach(tag => {
+                const option = document.createElement('option');
+                option.value = tag;
+                option.textContent = tag;
+                tagFilter.appendChild(option);
+            });
+        }
+
+        // Actualizar opciones de contactos en formularios
+        function updateContactOptions() {
+            const contactSelects = document.querySelectorAll('#opportunity-contact, #activity-contact');
+
+            contactSelects.forEach(select => {
+                // Limpiar opciones actuales (excepto la primera)
+                while (select.children.length > 1) {
+                    select.removeChild(select.lastChild);
+                }
+
+                // Agregar contactos
+                contacts.forEach(contact => {
+                    const option = document.createElement('option');
+                    option.value = contact.id;
+                    option.textContent = contact.name;
+                    select.appendChild(option);
+                });
+            });
+        }
+
+        // Actualizar opciones de oportunidades en formularios
+        function updateOpportunityOptions() {
+            const opportunitySelect = document.getElementById('activity-opportunity');
+
+            // Limpiar opciones actuales (excepto la primera)
+            while (opportunitySelect.children.length > 1) {
+                opportunitySelect.removeChild(opportunitySelect.lastChild);
+            }
+
+            // Agregar oportunidades
+            opportunities.forEach(opportunity => {
+                const option = document.createElement('option');
+                option.value = opportunity.id;
+                option.textContent = opportunity.title;
+                opportunitySelect.appendChild(option);
+            });
+        }
+
+        // Renderizar oportunidades en el pipeline
+        function renderOpportunities() {
+            // Limpiar pipeline
+            document.querySelectorAll('.opportunities-list').forEach(list => {
+                list.innerHTML = '';
+            });
+
+            // Agrupar oportunidades por estado
+            opportunities.forEach(opportunity => {
+                const column = document.querySelector(`.pipeline-column[data-status="${opportunity.status}"] .opportunities-list`);
+                const contact = contacts.find(c => c.id === opportunity.contactId);
+
+                const card = document.createElement('div');
+                card.className = 'opportunity-card';
+                card.setAttribute('data-id', opportunity.id);
+                card.draggable = true;
+
+                card.innerHTML = `
+                    <div class="opportunity-title">${opportunity.title}</div>
+                    <div class="opportunity-value">$${opportunity.value.toLocaleString()}</div>
+                    <div>${contact ? contact.name : 'Sin contacto'}</div>
+                    <div>Vence: ${new Date(opportunity.closeDate).toLocaleDateString()}</div>
+                    <div class="actions">
+                        <button class="action-btn btn-primary edit-opportunity" data-id="${opportunity.id}">Editar</button>
+                        <button class="action-btn btn-danger delete-opportunity" data-id="${opportunity.id}">Eliminar</button>
+                    </div>
+                `;
+
+                column.appendChild(card);
+            });
+
+            // Actualizar opciones de oportunidades en otros formularios
+            updateOpportunityOptions();
+
+            // Configurar drag and drop
+            setupDragAndDrop();
+        }
+
+        // Configurar drag and drop para oportunidades
+        function setupDragAndDrop() {
+            const opportunityCards = document.querySelectorAll('.opportunity-card');
+            const pipelineColumns = document.querySelectorAll('.pipeline-column');
+
+            opportunityCards.forEach(card => {
+                card.addEventListener('dragstart', function (e) {
+                    e.dataTransfer.setData('text/plain', this.getAttribute('data-id'));
+                });
+            });
+
+            pipelineColumns.forEach(column => {
+                column.addEventListener('dragover', function (e) {
+                    e.preventDefault();
+                    this.style.backgroundColor = 'rgba(67, 97, 238, 0.1)';
+                });
+
+                column.addEventListener('dragleave', function () {
+                    this.style.backgroundColor = '';
+                });
+
+                column.addEventListener('drop', function (e) {
+                    e.preventDefault();
+                    this.style.backgroundColor = '';
+
+                    const opportunityId = parseInt(e.dataTransfer.getData('text/plain'));
+                    const newStatus = this.getAttribute('data-status');
+
+                    // Actualizar estado de la oportunidad
+                    const opportunity = opportunities.find(o => o.id === opportunityId);
+                    if (opportunity) {
+                        opportunity.status = newStatus;
+                        saveData();
+                        renderOpportunities();
+                    }
+                });
+            });
+        }
+
+        // Renderizar actividades
+        function renderActivities() {
+            const activitiesList = document.getElementById('activities-list');
+            activitiesList.innerHTML = '';
+
+            // Obtener filtros
+            const typeFilter = document.getElementById('activity-type-filter').value;
+            const dateFilter = document.getElementById('activity-date-filter').value;
+
+            // Filtrar actividades
+            const filteredActivities = activities.filter(activity => {
+                const matchesType = !typeFilter || activity.type === typeFilter;
+                const matchesDate = !dateFilter || activity.date.startsWith(dateFilter);
+
+                return matchesType && matchesDate;
+            });
+
+            // Ordenar actividades por fecha (más recientes primero)
+            filteredActivities.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+            // Renderizar actividades filtradas
+            filteredActivities.forEach(activity => {
+                const contact = contacts.find(c => c.id === activity.contactId);
+                const opportunity = opportunities.find(o => o.id === activity.opportunityId);
+
+                const activityItem = document.createElement('div');
+                activityItem.className = 'activity-item';
+
+                activityItem.innerHTML = `
+                    <div class="activity-type">${getActivityTypeLabel(activity.type)}</div>
+                    <div><strong>${activity.title}</strong></div>
+                    <div>${activity.description}</div>
+                    <div>Contacto: ${contact ? contact.name : 'No asignado'}</div>
+                    <div>Oportunidad: ${opportunity ? opportunity.title : 'No asignada'}</div>
+                    <div class="activity-date">${new Date(activity.date).toLocaleString()}</div>
+                    <div class="actions">
+                        <button class="action-btn btn-primary edit-activity" data-id="${activity.id}">Editar</button>
+                        <button class="action-btn btn-danger delete-activity" data-id="${activity.id}">Eliminar</button>
+                    </div>
+                `;
+
+                activitiesList.appendChild(activityItem);
+            });
+        }
+
+        // Obtener etiqueta para tipo de actividad
+        function getActivityTypeLabel(type) {
+            const labels = {
+                'llamada': 'Llamada',
+                'correo': 'Correo Electrónico',
+                'reunion': 'Reunión',
+                'tarea': 'Tarea'
+            };
+
+            return labels[type] || type;
+        }
+
+        // Agregar evento para abrir modal de contacto
+        document.getElementById('add-contact-btn').addEventListener('click', function () {
+            document.getElementById('contact-modal-title').textContent = 'Agregar Contacto';
+            document.getElementById('contact-form').reset();
+            document.getElementById('contact-id').value = '';
+            openModal('contact-modal');
+        });
+
+        // Agregar evento para abrir modal de oportunidad
+        document.getElementById('add-opportunity-btn').addEventListener('click', function () {
+            document.getElementById('opportunity-modal-title').textContent = 'Agregar Oportunidad';
+            document.getElementById('opportunity-form').reset();
+            document.getElementById('opportunity-id').value = '';
+            openModal('opportunity-modal');
+        });
+
+        // Agregar evento para abrir modal de actividad
+        document.getElementById('add-activity-btn').addEventListener('click', function () {
+            document.getElementById('activity-modal-title').textContent = 'Agregar Actividad';
+            document.getElementById('activity-form').reset();
+            document.getElementById('activity-id').value = '';
+            document.getElementById('activity-date').value = new Date().toISOString().slice(0, 16);
+            openModal('activity-modal');
+        });
+
+        // Manejar envío del formulario de contacto
+        document.getElementById('contact-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const id = document.getElementById('contact-id').value;
+            const name = document.getElementById('contact-name').value;
+            const email = document.getElementById('contact-email').value;
+            const phone = document.getElementById('contact-phone').value;
+            const company = document.getElementById('contact-company').value;
+            const notes = document.getElementById('contact-notes').value;
+            const tags = document.getElementById('contact-tags').value.split(',').map(tag => tag.trim()).filter(Boolean);
+
+            if (id) {
+                // Editar contacto existente
+                const index = contacts.findIndex(c => c.id === parseInt(id));
+                if (index !== -1) {
+                    contacts[index] = {
+                        ...contacts[index],
+                        name,
+                        email,
+                        phone,
+                        company,
+                        notes,
+                        tags
+                    };
+                }
+            } else {
+                // Agregar nuevo contacto
+                const newId = contacts.length > 0 ? Math.max(...contacts.map(c => c.id)) + 1 : 1;
+                contacts.push({
+                    id: newId,
+                    name,
+                    email,
+                    phone,
+                    company,
+                    notes,
+                    tags
+                });
+            }
+
+            saveData();
+            renderContacts();
+            closeModal('contact-modal');
+        });
+
+        // Manejar envío del formulario de oportunidad
+        document.getElementById('opportunity-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const id = document.getElementById('opportunity-id').value;
+            const title = document.getElementById('opportunity-title').value;
+            const value = parseFloat(document.getElementById('opportunity-value').value);
+            const status = document.getElementById('opportunity-status').value;
+            const contactId = document.getElementById('opportunity-contact').value ?
+                parseInt(document.getElementById('opportunity-contact').value) : null;
+            const closeDate = document.getElementById('opportunity-close-date').value;
+
+            if (id) {
+                // Editar oportunidad existente
+                const index = opportunities.findIndex(o => o.id === parseInt(id));
+                if (index !== -1) {
+                    opportunities[index] = {
+                        ...opportunities[index],
+                        title,
+                        value,
+                        status,
+                        contactId,
+                        closeDate
+                    };
+                }
+            } else {
+                // Agregar nueva oportunidad
+                const newId = opportunities.length > 0 ? Math.max(...opportunities.map(o => o.id)) + 1 : 1;
+                opportunities.push({
+                    id: newId,
+                    title,
+                    value,
+                    status,
+                    contactId,
+                    closeDate
+                });
+            }
+
+            saveData();
+            renderOpportunities();
+            closeModal('opportunity-modal');
+        });
+
+        // Manejar envío del formulario de actividad
+        document.getElementById('activity-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const id = document.getElementById('activity-id').value;
+            const type = document.getElementById('activity-type').value;
+            const title = document.getElementById('activity-title').value;
+            const description = document.getElementById('activity-description').value;
+            const contactId = document.getElementById('activity-contact').value ?
+                parseInt(document.getElementById('activity-contact').value) : null;
+            const opportunityId = document.getElementById('activity-opportunity').value ?
+                parseInt(document.getElementById('activity-opportunity').value) : null;
+            const date = document.getElementById('activity-date').value;
+
+            if (id) {
+                // Editar actividad existente
+                const index = activities.findIndex(a => a.id === parseInt(id));
+                if (index !== -1) {
+                    activities[index] = {
+                        ...activities[index],
+                        type,
+                        title,
+                        description,
+                        contactId,
+                        opportunityId,
+                        date
+                    };
+                }
+            } else {
+                // Agregar nueva actividad
+                const newId = activities.length > 0 ? Math.max(...activities.map(a => a.id)) + 1 : 1;
+                activities.push({
+                    id: newId,
+                    type,
+                    title,
+                    description,
+                    contactId,
+                    opportunityId,
+                    date
+                });
+            }
+
+            saveData();
+            renderActivities();
+            closeModal('activity-modal');
+        });
+
+        // Delegación de eventos para botones de editar y eliminar
+        document.addEventListener('click', function (e) {
+            // Editar contacto
+            if (e.target.classList.contains('edit-contact')) {
+                const id = parseInt(e.target.getAttribute('data-id'));
+                const contact = contacts.find(c => c.id === id);
+
+                if (contact) {
+                    document.getElementById('contact-modal-title').textContent = 'Editar Contacto';
+                    document.getElementById('contact-id').value = contact.id;
+                    document.getElementById('contact-name').value = contact.name;
+                    document.getElementById('contact-email').value = contact.email;
+                    document.getElementById('contact-phone').value = contact.phone;
+                    document.getElementById('contact-company').value = contact.company;
+                    document.getElementById('contact-notes').value = contact.notes;
+                    document.getElementById('contact-tags').value = contact.tags.join(', ');
+
+                    openModal('contact-modal');
+                }
+            }
+
+            // Eliminar contacto
+            if (e.target.classList.contains('delete-contact')) {
+                const id = parseInt(e.target.getAttribute('data-id'));
+                if (confirm('¿Estás seguro de que quieres eliminar este contacto?')) {
+                    contacts = contacts.filter(c => c.id !== id);
+                    saveData();
+                    renderContacts();
+                }
+            }
+
+            // Editar oportunidad
+            if (e.target.classList.contains('edit-opportunity')) {
+                const id = parseInt(e.target.getAttribute('data-id'));
+                const opportunity = opportunities.find(o => o.id === id);
+
+                if (opportunity) {
+                    document.getElementById('opportunity-modal-title').textContent = 'Editar Oportunidad';
+                    document.getElementById('opportunity-id').value = opportunity.id;
+                    document.getElementById('opportunity-title').value = opportunity.title;
+                    document.getElementById('opportunity-value').value = opportunity.value;
+                    document.getElementById('opportunity-status').value = opportunity.status;
+                    document.getElementById('opportunity-contact').value = opportunity.contactId || '';
+                    document.getElementById('opportunity-close-date').value = opportunity.closeDate;
+
+                    openModal('opportunity-modal');
+                }
+            }
+
+            // Eliminar oportunidad
+            if (e.target.classList.contains('delete-opportunity')) {
+                const id = parseInt(e.target.getAttribute('data-id'));
+                if (confirm('¿Estás seguro de que quieres eliminar esta oportunidad?')) {
+                    opportunities = opportunities.filter(o => o.id !== id);
+                    saveData();
+                    renderOpportunities();
+                }
+            }
+
+            // Editar actividad
+            if (e.target.classList.contains('edit-activity')) {
+                const id = parseInt(e.target.getAttribute('data-id'));
+                const activity = activities.find(a => a.id === id);
+
+                if (activity) {
+                    document.getElementById('activity-modal-title').textContent = 'Editar Actividad';
+                    document.getElementById('activity-id').value = activity.id;
+                    document.getElementById('activity-type').value = activity.type;
+                    document.getElementById('activity-title').value = activity.title;
+                    document.getElementById('activity-description').value = activity.description;
+                    document.getElementById('activity-contact').value = activity.contactId || '';
+                    document.getElementById('activity-opportunity').value = activity.opportunityId || '';
+                    document.getElementById('activity-date').value = activity.date.replace(' ', 'T').substring(0, 16);
+
+                    openModal('activity-modal');
+                }
+            }
+
+            // Eliminar actividad
+            if (e.target.classList.contains('delete-activity')) {
+                const id = parseInt(e.target.getAttribute('data-id'));
+                if (confirm('¿Estás seguro de que quieres eliminar esta actividad?')) {
+                    activities = activities.filter(a => a.id !== id);
+                    saveData();
+                    renderActivities();
+                }
+            }
+        });
+
+        // Filtros en tiempo real
+        document.getElementById('contact-search').addEventListener('input', renderContacts);
+        document.getElementById('contact-filter-company').addEventListener('change', renderContacts);
+        document.getElementById('contact-filter-tag').addEventListener('change', renderContacts);
+
+        document.getElementById('activity-type-filter').addEventListener('change', renderActivities);
+        document.getElementById('activity-date-filter').addEventListener('change', renderActivities);
+
+        // Inicializar la aplicación
+        function init() {
+            renderContacts();
+            renderOpportunities();
+            renderActivities();
+        }
+
+        // Ejecutar cuando el DOM esté listo
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+
+</html>
